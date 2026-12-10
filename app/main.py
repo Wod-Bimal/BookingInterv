@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import ingestion
+from app.api import chat, ingestion
 from app.core.config import get_settings
 from app.db.session import init_db
 from app.services.vector_store import get_vector_store
@@ -32,7 +32,10 @@ def create_app() -> FastAPI:
         return {"status": "ok", "qdrant_url": settings.qdrant_url}
 
     app.include_router(ingestion.router)
+    app.include_router(chat.router)
     return app
+
+    
 
 
 app = create_app()

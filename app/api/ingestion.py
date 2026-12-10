@@ -12,7 +12,12 @@ from app.db.models import Document
 from app.db.session import get_db
 from app.schemas.documents import DocumentResponse
 from app.services.chunking import DEFAULT_CHUNK_SIZE, DEFAULT_OVERLAP, ChunkStrategy
-from app.services.embedding import Embedder, EmbeddingError, get_embedder
+from app.services.embedding import (
+    Embedder,
+    EmbeddingError,
+    EmbeddingRateLimitError,
+    get_embedder,
+)
 from app.services.extraction import (
     CorruptFileError,
     EmptyDocumentError,
@@ -78,6 +83,12 @@ def ingest_document(
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, str(exc)) from exc
     except (CorruptFileError, EmptyDocumentError) as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
+    except EmbeddingRateLimitError as exc:
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "The embedding service is rate limited. Please wait a minute and try again.",
+            headers={"Retry-After": "60"},
+        ) from exc
     except (EmbeddingError, VectorStoreError) as exc:
         logger.exception("Upstream failure during ingestion")
         raise HTTPException(
