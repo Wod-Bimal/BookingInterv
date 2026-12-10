@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     embedding_model: str = "gemini-embedding-001"
     embedding_dimensions: int = 768
 
+    qdrant_collection: str = "documents"
+
 
 @lru_cache
 def get_settings() -> Settings:
