@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     qdrant_collection: str = "documents"
 
+    max_upload_mb: int = 10
+
 
 @lru_cache
 def get_settings() -> Settings:
