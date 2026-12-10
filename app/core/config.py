@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     chat_ttl_seconds: int = 3600
     chat_max_messages: int = 10
 
+    app_timezone: str = "UTC" 
+    log_level: str = "INFO"
+
 
 @lru_cache
 def get_settings() -> Settings:

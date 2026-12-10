@@ -69,6 +69,9 @@ class VectorStore(Protocol):
     def delete_document(self, document_id: str) -> None:
         """Remove every chunk that belongs to one document."""
         ...
+    def ping(self) -> None:
+        """Raise VectorStoreError if the database cannot be reached."""
+        ...
 
 
 @contextmanager
@@ -122,6 +125,9 @@ class QdrantVectorStore:
                 field_schema=models.PayloadSchemaType.KEYWORD,
             )
             logger.info("Created Qdrant collection '%s'", self._collection)
+    def ping(self) -> None:
+        with _translate_errors():
+            self._client.get_collections()
 
     def add_chunks(
         self,

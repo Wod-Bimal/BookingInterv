@@ -101,17 +101,22 @@ class RedisChatMemory:
 
 
 @lru_cache
-def get_memory() -> ChatMemory:
-    """Build the Redis-backed memory once (also a FastAPI dependency)."""
-    settings = get_settings()
-    client = Redis.from_url(
-        settings.redis_url,
+def get_redis() -> Redis:
+    """One shared Redis client for the whole app."""
+    return Redis.from_url(
+        get_settings().redis_url,
         decode_responses=True,
         socket_connect_timeout=3,
         socket_timeout=3,
     )
+
+
+@lru_cache
+def get_memory() -> ChatMemory:
+    """Build the Redis-backed memory once (also a FastAPI dependency)."""
+    settings = get_settings()
     return RedisChatMemory(
-        client,
+        get_redis(),
         ttl_seconds=settings.chat_ttl_seconds,
         max_messages=settings.chat_max_messages,
     )

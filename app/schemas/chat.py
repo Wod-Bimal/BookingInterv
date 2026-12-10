@@ -25,6 +25,8 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     session_id: str
     answer: str
+    intent: Literal["question", "booking"]
+    booking_id: int | None = None
     sources: list[SourceResponse]
 
 
