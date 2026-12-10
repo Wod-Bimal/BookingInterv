@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+email-validator
+sqlalchemy
+pypdf
+qdrant-client
+redis
+google-genai
+
+# dev tools
+pytest
+httpx
+mypy
+ruff

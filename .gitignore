@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+app.db
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.mypy_cache/
+.ruff_cache/
